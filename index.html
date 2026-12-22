@@ -824,21 +824,32 @@ function applyVisualPrefs() {
   }
 }
 
+function isStandalonePwa() {
+  try {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.matchMedia("(display-mode: fullscreen)").matches ||
+           window.navigator.standalone === true;
+  } catch (e) { return false; }
+}
+
 async function toggleTvMode() {
   state.tvMode = !state.tvMode;
   applyVisualPrefs();
+  const inApp = isStandalonePwa();
   if (state.tvMode) {
-    try {
-      const el = document.documentElement;
-      if (el.requestFullscreen) await el.requestFullscreen();
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    } catch (e) {}
+    if (!inApp) {
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } catch (e) {}
+    }
     try {
       if (screen.orientation && screen.orientation.lock) {
         await screen.orientation.lock("landscape");
       }
     } catch (e) {}
-    showToast("تم تفعيل وضع التليفزيون بملء الشاشة (16:9) 📺 — استخدمي الأسهم للتنقل");
+    showToast(inApp ? "تم تفعيل وضع التليفزيون (16:9) بدون إشعارات 📺" : "تم تفعيل وضع التليفزيون بملء الشاشة (16:9) 📺");
   } else {
     try {
       if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
