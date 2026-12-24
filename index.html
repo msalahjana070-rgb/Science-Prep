@@ -1038,7 +1038,7 @@ body.tv-mode .lt-meta { font-size: clamp(0.5rem, min(1.1vw, 2vh), 1.3rem); }
       <div class="brand-row">
         <div class="brand-logo">🔬</div>
         <div>
-          <div class="brand-title" id="brandTitle">منصة العلوم التفاعلية</div>
+          <div class="brand-title" id="brandTitle">منصة ملك هاني التعليمية</div>
           <div class="brand-sub">الصف الثاني الإعدادي • الترم الأول</div>
         </div>
       </div>
@@ -1465,9 +1465,10 @@ function closeMobileSidebar() {
 function updateHeaderAndSidebar() {
   const activeSub = getSubject();
   const brandEl = document.getElementById("brandTitle");
-  if (brandEl) brandEl.textContent = "منصة " + activeSub.name + " التفاعلية";
-  document.title = activeSub.id === "science"
-    ? "منصة العلوم التفاعلية - الصف الثاني الإعدادي | إهداء من هاني عيد إلى ملك هاني"
+  const onHome = !state.view || state.view === "home";
+  if (brandEl) brandEl.textContent = onHome ? "منصة ملك هاني التعليمية" : "منصة " + activeSub.name + " التفاعلية";
+  document.title = onHome
+    ? "منصة ملك هاني التعليمية — الصف الثاني الإعدادي | إهداء من هاني عيد إلى ملك هاني"
     : "منصة " + activeSub.name + " التفاعلية - الصف الثاني الإعدادي | إهداء من هاني عيد إلى ملك هاني";
   const unitsTitle = document.getElementById("unitsCountTitle");
   if (unitsTitle) unitsTitle.textContent = "الوحدات الدراسية (" + APP_DATA.units.length + " وحدة)";
